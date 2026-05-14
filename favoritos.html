@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="paginaFavoritos" class="paginaFavoritos">
+
+        <!-- MENU -->
+        <div class="menuPrincipal">
+            <div class="menuLogoFavoritos">
+                <img src="imagens/iconeFavoritos.png" class="logoImagem" alt="estrela favoritos">
+                <h1 class="logoTexto">Favoritos</h1>
+            </div>
+
+            <input type="text" id="barraPesquisaFavoritos" class="barraPesquisa" placeholder="Digite o nome ou id...">
+
+            <div id="areaLoginFavoritos" class="menuLogin">
+                <img src="imagens/simboloLogin.png" class="loginLogo">
+                <h2 class="loginTexto">Login</h2>
+            </div>
+
+            <button id="botaoInicio" class="botaoInicio"></button>
+        </div>
+
+        <!-- DECK -->
+        <div id="deckFavoritos" class="deck">
+            <div class="deckTitulo">
+                <img src="imagens/logoDeck.png" class="deckLogo">
+                <p class="deckNome">Deck</p>
+            </div>
+
+            <hr class="linhaSeparadoraDeck">
+
+            <div class="deckArea">
+                <div class="cartaDeck">
+                    <div class="cartaTopoDeck">
+                        <p class="cartaIdDeck">#001</p>
+                        <div class="botoesDeck">
+                            <button class="botaoDeckAtivo"></button>
+                            <button class="botaoFavoritar"></button>
+                        </div>
+                    </div>
+
+                    <img src="imagens/imagemPokemon.png" class="cartaImagemDeck">
+                    <p class="cartaNomeDeck">Pikachu</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="linhaSeparadora">
+
+        <!-- FILTROS -->
+        <div class="filtrosContainer">
+            <div class="filtro">
+                <p class="filtroTexto">Ordenar por:</p>
+                <select id="ordenarFavoritos" class="filtroOrdenar">
+                    <option value="classe">Classe</option>
+                    <option value="A-Z">A-Z</option>
+                    <option value="Z-A">Z-A</option>
+                </select>
+            </div>
+
+            <div class="filtro">
+                <p class="filtroTexto">Geração:</p>
+                <select id="geracaoFavoritos" class="filtroOrdenar">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="todas">Todas</option>
+                </select>
+            </div>
+        </div>
+
+        <hr class="linhaSeparadora">
+
+        <!-- CARTAS -->
+        <div class="cartasContainer">
+            <button id="botaoAnterior" class="botaoAnterior">
+                <svg width="83" height="90" viewBox="0 0 83 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 47.6559C1.33334 43.8069 1.33333 34.1844 8 30.3354L53 4.35465C59.6667 0.505653 68 5.3169 68 13.0149V64.9764C68 72.6744 59.6667 77.4857 53 73.6367L8 47.6559Z" fill="#EFE9E9" fill-opacity="0.2"/>
+                    <path d="M8.25 47.2232C1.91667 43.5667 1.91667 34.4247 8.25 30.7681L53.25 4.78766C59.5833 1.13112 67.5 5.7021 67.5 13.0152V64.9761C67.5 72.2892 59.5833 76.8602 53.25 73.2037L8.25 47.2232Z" stroke="white"/>
+                </svg>
+            </button>
+
+            <div class="cartasGrupo">
+                <div class="carta">
+                    <div class="cartaTopoFavorito">
+                        <p class="cartaId">#001</p>
+                        <button class="botaoDeckInativo"></button>
+                        <button class="botaoFavoritar"></button>
+                    </div>
+
+                    <img src="imagens/imagemPokemon.png" class="cartaImagem">
+                    <p class="cartaNome">Pikachu</p>
+                </div>
+            </div>
+
+            <div id="botaoProximo" class="botaoProximo">
+                <svg width="83" height="90" viewBox="0 0 83 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M75 42.3441C81.6667 46.1931 81.6667 55.8156 75 59.6646L30 85.6454C23.3333 89.4943 15 84.6831 15 76.9851L15 25.0236C15 17.3256 23.3333 12.5143 30 16.3633L75 42.3441Z" fill="#EFE9E9" fill-opacity="0.2"/>
+                    <path d="M74.75 42.7768C81.0833 46.4333 81.0833 55.5753 74.75 59.2319L29.75 85.2123C23.4167 88.8689 15.5 84.2979 15.5 76.9848L15.5 25.0239C15.5 17.7108 23.4167 13.1398 29.75 16.7963L74.75 42.7768Z" stroke="white"/>
+                </svg>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="modalPokemon" class="modal">
+        <span id="fecharModal" class="modalFechar">&times;</span>
+
+        <div id="cartaFlip" class="cartaFlip">
+            <div class="cartaFrente">
+                <div class="modalTopo">
+                    <p class="modalId">#001</p>
+                    <button class="modalFavoritar"></button>
+                </div>
+
+                <img src="imagens/imagemPokemon.png" class="modalImagem" alt="imagem pokémon">
+                <p class="modalNome">Pikachu</p>
+                <button id="botaoInfo" class="botaoInfo"></button>
+            </div>
+
+            <div class="cartaVerso">
+                <div class="modalTopo">
+                    <p class="modalId">#001</p>
+                    <button class="modalFavoritar"></button>
+                </div>
+
+                <div class="infoGrupo">
+                    <div class="infoItem">
+                        <p class="infoNome">Nome:</p>
+                        <p class="infoValor">BUBAZARDE</p>
+                    </div>
+                    <div class="infoItem">
+                        <p class="infoNome">Tipo:</p>
+                        <p class="infoValor">ELÉTRICO</p>
+                    </div>
+                    <div class="infoItem">
+                        <p class="infoNome">Fraqueza:</p>
+                        <p class="infoValor">TERRA</p>
+                    </div>
+                    <div class="infoItem">
+                        <p class="infoNome">Habilidade:</p>
+                        <p class="infoValor">ESTÁTICA</p>
+                    </div>
+                    <div class="infoItem">
+                        <p class="infoNome">Peso:</p>
+                        <p class="infoValor">6.0KG</p>
+                    </div>
+                    <div class="infoItem">
+                        <p class="infoNome">Altura:</p>
+                        <p class="infoValor">0.4m</p>
+                    </div>
+                </div>
+
+                <button id="girarCarta" class="botaoGirar"></button>
+            </div>
+        </div>
+
+        <img src="imagens/imagemGrama.png" class="chao">
+    </div>
+
+<script src="pokemons.js"></script>
+<script src="favoritos.js"></script>
+</body>
+</html>

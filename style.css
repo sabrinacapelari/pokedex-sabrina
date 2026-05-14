@@ -1,0 +1,1013 @@
+/* (logo, barra, login, favoritos */
+
+/* Reset y base */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background-image: url(imagens/fundo2.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: 'Segoe UI', 'Arial Rounded MT Bold', Arial, sans-serif;
+    color: #fff;
+}
+
+/* Pagina principal */
+
+.paginaPrincipal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/*  1.1 — TOPO (menuPrincipal) Estrutura: [logo] [barra de pesquisa] [login] [favoritos] */
+
+.menuPrincipal {
+    width: 100%;
+    height: 10vh;
+    padding: 0 3vh;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 2vh;
+
+    /* faixa semitransparente escura no topo, como no prototipo */
+    background: rgba(30, 80, 180, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+    position: relative;
+    z-index: 100;
+}
+
+/* LOGO */
+
+.menuLogo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    justify-self: start;
+}
+
+.logoImagem {
+    height: 7.5vh;
+    width: auto;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.7));
+    flex-shrink: 0;
+}
+
+.logoTexto {
+    font-size: 4.8vh;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    line-height: 1;
+
+    color: #1a1a1a;
+    -webkit-text-stroke: 0.8px rgba(255,255,255,0.3);
+    text-shadow:
+        1px  1px 0 rgba(255,255,255,0.4),
+        0 3px 8px rgba(0, 0, 0, 0.2);
+
+    white-space: nowrap;
+    user-select: none;
+}
+
+/*  Barra de pesquisa */
+
+.barraPesquisa {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+
+    height: 5.5vh;
+    padding: 0 2vh;
+
+    border-radius: 30px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.3),
+        0 4px 12px rgba(0, 0, 0, 0.35);
+
+    color: #1a1a1a;
+    font-size: 2.2vh;
+    font-weight: 500;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow   0.2s ease,
+        background   0.2s ease;
+}
+
+.barraPesquisa::placeholder {
+    color: rgba(0, 0, 0, 0.45);
+    font-style: italic;
+}
+
+.barraPesquisa:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.32);
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.4),
+        0 0 0 3px rgba(255, 255, 255, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* login */
+
+.menuLogin {
+    display: flex;
+    align-items: center;
+    gap: 1vh;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    padding: 0.5vh 1.5vh;
+    border-radius: 30px;
+    border: 1.5px solid transparent;
+
+    transition:
+        background   0.2s ease,
+        border-color 0.2s ease;
+}
+
+.menuLogin:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.loginLogo {
+    height: 6vh;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+    flex-shrink: 0;
+}
+
+.loginTexto {
+    font-size: 3.5vh;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1;
+
+    color: #1a1a1a;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.4);
+
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* Favoritos */
+
+.botaoFavorito {
+    flex-shrink: 0;
+    width: 8vh;
+    height: 8vh;
+
+    background-image: url(imagens/estr.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+
+    border: none;
+    border-radius: 50%;
+
+    filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.7));
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        filter    0.15s ease;
+}
+
+.botaoFavorito:hover {
+    transform: scale(1.12) rotate(-5deg);
+    filter:
+        drop-shadow(0 0 8px rgba(255, 220, 0, 0.8))
+        drop-shadow(0 0 3px rgba(0, 0, 0, 0.6));
+}
+
+.botaoFavorito:active {
+    transform: scale(0.96);
+}
+
+/* FILTROS */
+
+.filtrosContainer {
+    width: 100%;
+    height: 7vh;
+    padding: 0 3vh;
+
+    display: flex;
+    align-items: center;
+    gap: 4vh;
+}
+
+.filtro {
+    display: flex;
+    align-items: center;
+    gap: 1.5vh;
+}
+
+.filtroTexto {
+    font-size: 2.6vh;
+    font-weight: 900;
+    color: #111;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.6);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.filtroOrdenar {
+    height: 4.5vh;
+    padding: 0 1.5vh;
+
+    border-radius: 20px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+
+    color: #111;
+    font-size: 2vh;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filtroOrdenar:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2), 0 3px 10px rgba(0,0,0,0.3);
+}
+
+
+
+.linhaSeparadora {
+    width: 96%;
+    margin: 0 auto;
+    border: none;
+    border-top: 2px solid rgba(0, 0, 0, 0.45);
+}
+
+/* CARTAS */
+
+.cartasContainer {
+    width: 100%;
+    flex: 1;
+    padding: 2vh 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.botaoAnterior,
+.botaoProximo {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    align-self: center;
+
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.botaoAnterior:hover,
+.botaoProximo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.5));
+}
+
+.botaoAnterior:active,
+.botaoProximo:active {
+    transform: scale(0.93);
+}
+
+.botaoAnterior svg,
+.botaoProximo svg {
+    height: 16vh;
+    width: auto;
+    display: block;
+}
+
+.cartasGrupo {
+    display: grid;
+    grid-template-columns: repeat(6, 22vh);
+    gap: 2vh;
+    padding: 1vh 2vh;
+
+    min-height: 60vh;
+}
+
+.carta {
+    width: 22vh;
+    height: 31vh;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    background-image: url(imagens/fondocartaa.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    border-radius: 10px;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.6),
+                6px 0 14px rgba(0, 0, 0, 0.45),
+                0 0 10px 2px rgba(255, 180, 0, 0.45),
+                0 0 22px 4px rgba(255, 140, 0, 0.25);
+    position: relative;
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carta:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 6px 8px 20px rgba(0, 0, 0, 0.7),
+                8px 0 18px rgba(0, 0, 0, 0.5),
+                0 0 16px 4px rgba(255, 200, 0, 0.65),
+                0 0 32px 8px rgba(255, 140, 0, 0.35);
+}
+
+.cartaTopo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1vh 1.5vh 0;
+    height: 4vh;
+}
+
+.cartaId {
+    font-size: 1.8vh;
+    font-weight: 800;
+    color: #222;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.4);
+    user-select: none;
+}
+
+.botaoFavoritar {
+    width: 2.3vh;
+    height: 2.3vh;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+    background-image: url(imagens/botaoFavoritar.png);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    cursor: pointer;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+    transition: transform 0.15s ease;
+    position: absolute;
+    top: 0.8vh;
+    right: 1.2vh;
+}
+
+.botaoFavoritar:hover {
+    transform: scale(1.2);
+}
+
+.botaoFavoritar.favoritoAtivo {
+    filter: drop-shadow(0 0 4px rgba(255, 200, 0, 0.9))
+            drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+    transform: scale(1.1);
+}
+
+.cartaImagem {
+    display: block;
+    width: auto;
+    height: 14vh;
+    margin: 1vh auto 0;
+    object-fit: contain;
+}
+
+.cartaNome {
+    font-size: 1.8vh;
+    font-weight: 800;
+    text-align: center;
+    color: #1a1a1a;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+    user-select: none;
+    position: absolute;
+    bottom: 11vh;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 0 0.5vh;
+}
+
+/* ============================================================
+   2 — MODAL POKÉMON
+   ============================================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    perspective: 1200px;
+}
+
+.modalFechar {
+    position: fixed;
+    top: 2.5vh;
+    right: 6vh;
+    font-size: 8vh;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    user-select: none;
+    z-index: 10;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.modalFechar:hover {
+    color: #ffd700;
+    transform: scale(1.1);
+}
+
+/* Wrapper com perspectiva para o flip */
+.cartaFlip {
+    width: 42vh;
+    height: 60vh;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.cartaFlip.virar {
+    transform: rotateY(180deg);
+}
+
+/* FRENTE */
+.cartaFrente {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    background-image: url(imagens/fundoCarta.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    border-radius: 20px;
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.65),
+        0 0 18px 4px rgba(255, 180, 0, 0.4),
+        0 0 36px 8px rgba(255, 140, 0, 0.2);
+}
+
+.modalTopo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2vh 2.5vh 0;
+    height: 8vh;
+}
+
+.modalId {
+    font-size: 4vh;
+    font-weight: 900;
+    color: #222;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.4);
+}
+
+.modalFavoritar {
+    width: 5vh;
+    height: 5vh;
+    border: none;
+    border-radius: 50%;
+    background-image: url(imagens/botaoFavoritar.png);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    transition: transform 0.15s;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.modalFavoritar:hover { transform: scale(1.15); }
+
+.modalImagem {
+    display: block;
+    width: auto;
+    height: 24vh;
+    margin: 2vh auto 0;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+.modalNome {
+    font-size: 4.2vh;
+    font-weight: 900;
+    text-align: center;
+    color: #1a1a1a;
+    text-shadow: 0 1px 4px rgba(255,255,255,0.5);
+    margin-top: 1.5vh;
+    letter-spacing: 0.5px;
+}
+
+.botaoInfo {
+    position: absolute;
+    bottom: 2vh;
+    left: 2vh;
+    display: block;
+    width: 8vh;
+    height: 8vh;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background-image: url(imagens/botaoInformacao.png);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    filter: drop-shadow(4px 4px 6px rgba(0,0,0,0.6));
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.botaoInfo:hover {
+    transform: scale(1.12);
+    filter: drop-shadow(4px 4px 10px rgba(0,0,0,0.8));
+}
+
+/* VERSO */
+.cartaVerso {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: rotateY(180deg);
+
+    background-image: url(imagens/fundoCartaVerso.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    border-radius: 20px;
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.65),
+        0 0 18px 4px rgba(255, 180, 0, 0.4),
+        0 0 36px 8px rgba(255, 140, 0, 0.2);
+}
+
+.infoGrupo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6vh;
+    margin-top: 1.2vh;
+    padding: 0 2.5vh;
+}
+
+.infoItem {
+    width: 100%;
+    height: 5vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2vh;
+
+    background-image: url(imagens/fundoInfo.png);
+    background-size: 100% 100%;
+    border-radius: 20px;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+}
+
+.infoNome {
+    font-size: 2vh;
+    font-weight: 800;
+    color: #222;
+}
+
+.infoValor {
+    font-size: 2vh;
+    font-weight: 700;
+    color: #111;
+}
+
+.botaoGirar {
+    display: block;
+    width: 6.5vh;
+    height: 6.5vh;
+    margin: 1.5vh auto 0;
+    border: none;
+    border-radius: 50%;
+    background-image: url(imagens/botaoGirar.png);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.6));
+    transition: transform 0.2s;
+}
+
+.botaoGirar:hover { transform: scale(1.12) rotate(20deg); }
+
+.chao {
+    position: absolute;
+    bottom: 4vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* MODAL LOGIN */
+
+.modalLogin {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    justify-content: flex-end;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.loginCaixa {
+    width: 60vh;
+    height: 100vh;
+    padding: 4vh 0;
+
+    background-image: url(imagens/fundo2.png);
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4vh;
+
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.loginTopo {
+    display: flex;
+    align-items: center;
+    gap: 2vh;
+    margin-left: 6vh;
+}
+
+.loginImagem {
+    width: 9vh;
+    height: 9vh;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+}
+
+.loginTitulo {
+    font-size: 7vh;
+    font-weight: 900;
+    color: #1a1a1a;
+    -webkit-text-stroke: 0.5px rgba(255,255,255,0.5);
+    text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff;
+}
+
+.envioGrupo {
+    margin-left: 6vh;
+}
+
+.envioNome {
+    font-size: 3.5vh;
+    font-weight: 800;
+    color: #111;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.5);
+    margin-bottom: 0.8vh;
+}
+
+.envio {
+    width: 46vh;
+    height: 6.5vh;
+    padding: 0 2vh;
+
+    border-radius: 25px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
+    color: #111;
+    font-size: 2.2vh;
+    font-weight: 500;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.envio:focus {
+    outline: none;
+    border-color: rgba(255,255,255,0.9);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.2), 4px 4px 12px rgba(0,0,0,0.3);
+}
+
+.linkCadastro {
+    color: #111;
+    font-size: 2.2vh;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-left: 10vh;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.linkCadastro:hover { color: #1e3a8a; }
+
+.botaoLogin {
+    width: 30vh;
+    height: 7.5vh;
+    margin-left: 15vh;
+
+    border-radius: 25px;
+    border: 1.5px solid rgba(1, 200, 255, 0.8);
+
+    background: rgba(0, 80, 230, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 2.6vh;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.botaoLogin:hover {
+    background: rgba(0, 100, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.botaoLogin:active {
+    transform: translateY(0);
+}
+
+/* MODAL CADASTRO */
+
+.modalCadastro {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    justify-content: flex-end;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.cadastroCaixa {
+    width: 60vh;
+    height: 100vh;
+    padding: 4vh 0;
+
+    background-image: url(imagens/fundo2.png);
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4vh;
+
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* PÁGINA FAVORITOS */
+
+.paginaFavoritos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.menuLogoFavoritos {
+    display: flex;
+    align-items: center;
+    gap: 1vh;
+    flex-shrink: 0;
+    margin-right: 2vh;
+}
+
+.botaoInicio {
+    flex-shrink: 0;
+    width: 9vh;
+    height: 9vh;
+
+    background-image: url(imagens/botaoInicio.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.7));
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.botaoInicio:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(255,200,0,0.8)) drop-shadow(0 0 4px rgba(0,0,0,0.6));
+}
+
+/* 5.2 Deck */
+
+.deck {
+    width: min(110vh, 96%);
+    min-height: 20vh;
+    margin-top: 1.5vh;
+
+    border-radius: 20px;
+    border: 2.5px solid rgba(0,0,0,0.7);
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.45);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.deckTitulo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5vh;
+    height: 11vh;
+}
+
+.deckLogo {
+    width: auto;
+    height: 7vh;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.deckNome {
+    font-size: 5.5vh;
+    font-weight: 900;
+    color: #1a1a1a;
+    -webkit-text-stroke: 0.4px rgba(255,255,255,0.5);
+    text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff;
+    user-select: none;
+}
+
+.linhaSeparadoraDeck {
+    width: 96%;
+    margin: 0 auto;
+    height: 2px;
+    background-color: rgba(0,0,0,0.4);
+    border: none;
+    border-radius: 20px;
+}
+
+.deckArea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2vh;
+    padding: 2vh;
+    min-height: 28vh;
+}
+
+.cartaDeck {
+    width: 17vh;
+    height: 24vh;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+
+    background-image: url(imagens/fundoCarta.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    border-radius: 10px;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.55);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.cartaDeck:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 5px 7px 18px rgba(0,0,0,0.65);
+}
+
+.cartaTopoDeck {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.8vh 1vh 0;
+    height: 4vh;
+}
+
+.cartaIdDeck {
+    font-size: 1.8vh;
+    font-weight: 800;
+    color: #222;
+}
+
+.botoesDeck {
+    display: flex;
+    gap: 0.5vh;
+    align-items: center;
+}
+
+.cartaImagemDeck {
+    display: block;
+    width: auto;
+    height: 9vh;
+    margin: 0.5vh auto 0;
+    object-fit: contain;
+}
+
+.cartaNomeDeck {
+    font-size: 1.8vh;
+    font-weight: 800;
+    text-align: center;
+    color: #1a1a1a;
+    position: absolute;
+    bottom: 8vh;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 0 0.5vh;
+}
+
+.botaoDeckAtivo,
+.botaoDeckInativo {
+    width: 2.5vh;
+    height: 2.5vh;
+    border: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    cursor: pointer;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+    transition: transform 0.15s;
+}
+
+.botaoDeckAtivo {
+    background-image: url(imagens/botaoDeckOn.png);
+}
+
+.botaoDeckInativo {
+    background-image: url(imagens/botaoDeck.png);
+}
+
+.botaoDeckAtivo:hover,
+.botaoDeckInativo:hover {
+    transform: scale(1.2);
+}
+
+.cartaTopoFavorito {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.8vh 1.2vh 0;
+    height: 3.5vh;
+}
